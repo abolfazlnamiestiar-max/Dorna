@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b46">
+<meta name="description" content="دُرنا؛ برنامه‌ریز هفتگی فارسی با نمایش روزانه، زمان‌های آزاد و مدیریت خواب">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>دُرنا | برنامه‌ریز هفتگی</title>
+<style>
+:root{--bg:#f4f2ec;--paper:#fffefa;--ink:#1d2b3d;--muted:#758091;--line:#e7e2d7;--navy:#172b46;--gold:#bd9d61;--green:#19805b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:var(--navy);color:#f8f3e8;padding:22px 16px 25px;border-bottom:3px solid var(--gold)}
+.wrap{max-width:1100px;margin:auto;padding:0 14px}.brand{font-size:25px;font-weight:bold}.sub{font-size:12px;color:#d9cfba;margin-top:7px}
+main{max-width:1100px;margin:15px auto 90px;padding:0 14px}.hero{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn,button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:white;color:var(--ink);font-size:13px}
+.primary{background:var(--navy);color:white;border-color:var(--navy)}.gold{background:var(--gold);color:#172b46;border-color:var(--gold);font-weight:bold}.danger{color:#b42318;background:#fff2f0}
+.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0}.tabs button{white-space:nowrap}.tabs .on{background:var(--navy);color:white}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{background:#f8f6f0;border-radius:11px;padding:10px}.stat b{display:block;font-size:17px}.stat small{color:var(--muted);font-size:11px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(125px,1fr));gap:7px;overflow-x:auto;padding-bottom:5px}
+.day{border:1px solid var(--line);border-radius:11px;padding:8px;min-height:140px;background:#fff}.day.today{outline:2px solid var(--gold)}
+.dayhead{width:100%;font-weight:bold;background:#f4f1e8;border:0}.ev{margin-top:7px;padding:7px;border-radius:7px;border-right:4px solid var(--c);background:color-mix(in srgb,var(--c) 13%,white);font-size:11px;line-height:1.6;cursor:pointer}.ev b{display:block;font-size:12px}.free{margin-top:6px;padding:5px;border:1px dashed #7ab89d;border-radius:7px;color:#13714e;background:#eaf6ef;font-size:10px}.sleep{margin-top:6px;font-size:10px;color:var(--muted);background:#f3f3f3;border-radius:6px;padding:5px}
+.view{display:none}.view.on{display:block}.row{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:7px}.bar{width:9px;height:36px;border-radius:8px;background:var(--c);flex-shrink:0}.grow{flex:1;min-width:0}.grow b{display:block;font-size:13px}.grow small{color:var(--muted);font-size:11px}
+label{display:block;color:var(--muted);font-size:12px;margin:8px 0 5px}input,select{width:100%;padding:10px;border:1px solid #d5d2ca;border-radius:9px;background:white;color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.full{grid-column:1/-1}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px}
+.muted{color:var(--muted);font-size:12px;line-height:1.8}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffefaed;border-top:1px solid var(--line);padding:7px 10px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:center}.bottomin{width:min(1100px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav{border:0;background:transparent;color:var(--muted);font-size:11px}.nav.on{background:#f0eadc;color:var(--navy);font-weight:bold}
+dialog{border:0;border-radius:16px;padding:17px;width:min(520px,calc(100% - 24px));background:var(--paper);color:var(--ink);box-shadow:0 15px 60px #0004}dialog::backdrop{background:#10182888}
+.color{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid white;outline:1px solid #aaa}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.week{grid-template-columns:repeat(7,125px)}.hero{align-items:flex-start;flex-direction:column}}
+.sum{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-top:6px;padding:7px 9px;border-radius:8px;border-right:4px solid var(--c);background:#f8f6f0;font-size:12px}.sum.all{--c:#172b46;background:#f0eadc}.day .sum{font-size:10px;padding:5px}
+#weekCanvas{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;cursor:zoom-in}#weekCanvas.zoom{width:1100px;cursor:zoom-out}
+@media print{header,.bottom,.tabs,.actions,button{display:none!important}body{background:white}.week{overflow:visible}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand">دُرنا <span style="font-weight:normal;font-size:15px;color:#d5bd8c">DORNA</span></div><div class="sub">برنامه‌ریز هفتگی مینیمال · زمانت را آگاهانه مدیریت کن</div></div></header>
+<main>
+<div class="hero"><div><b id="pageTitle">نمای هفتگی</b><div class="muted">شنبه تا جمعه · برنامه‌های تکرارشونده هفتگی</div></div><div class="actions"><button class="gold" id="addBtn">＋ برنامه جدید</button><button id="backupBtn">پشتیبان‌گیری</button></div></div>
+<div class="tabs"><button class="on" data-view="weekView">نمای هفتگی</button><button data-view="dayView">نمای روزانه</button><button data-view="categoryView">دسته‌بندی‌ها</button><button data-view="sleepView">خواب و تنظیمات</button></div>
+<div class="stats"><div class="stat"><b id="statEvents">۰</b><small>فعالیت‌های هفتگی</small></div><div class="stat"><b id="statFree">۰</b><small>زمان آزاد روز انتخابی</small></div><div class="stat"><b id="statSleep">۰</b><small>خواب روز انتخابی</small></div></div>
+<section class="view on" id="weekView"><div class="panel"><b>تصویر کل هفته</b><p class="muted">برای بزرگ‌نمایی روی تصویر بزن.</p><div style="overflow:auto"><canvas id="weekCanvas"></canvas></div><div class="actions"><button class="gold" id="savePng">دانلود عکس</button><button class="primary" id="savePdf">دانلود PDF</button></div></div><div class="panel"><div class="hero"><b>برنامه کامل هفته</b><span class="muted">برای ویرایش روی فعالیت بزن</span></div><div class="week" id="week"></div><p class="muted">بازه‌های سبز، زمان‌های آزاد بین فعالیت‌ها هستند. برای جزئیات هر روز، روی نام روز بزن.</p></div><div class="panel"><b>جمع کل هفته به تفکیک دسته</b><div id="weekTotals"></div></div></section>
+<section class="view" id="dayView"><div class="panel"><b id="dayTitle">برنامه روزانه</b><div class="tabs" id="dayTabs"></div><div id="dayEvents"></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><b>جمع ساعت‌ها به تفکیک دسته</b><div id="dayTotals"></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><b>زمان‌های خالی</b><div id="gaps"></div></div></section>
+<section class="view" id="categoryView"><div class="panel"><div class="hero"><b>دسته‌بندی فعالیت‌ها</b><button class="gold" id="addCat">＋ دسته جدید</button></div><div id="cats"></div><p class="muted">رنگ هر دسته در تقویم هفتگی و روزانه استفاده می‌شود.</p></div></section>
+<section class="view" id="sleepView"><div class="panel"><b>تنظیم خواب و بیداری</b><p class="muted">برای هر روز، ساعت خواب و بیداری جداگانه تنظیم می‌شود.</p><div class="tabs" id="sleepTabs"></div><div class="grid"><div><label>ساعت بیداری</label><input id="wake" type="time"></div><div><label>ساعت خواب</label><input id="bed" type="time"></div></div><button class="primary" id="saveSleep" style="margin-top:12px">ذخیره ساعت‌ها</button><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><b>بازه نمایش برنامه</b><div class="grid"><div><label>شروع روز</label><select id="start"><option value="4">۰۴:۰۰</option><option value="5">۰۵:۰۰</option><option value="6">۰۶:۰۰</option></select></div><div><label>پایان روز</label><select id="end"><option value="21">۲۱:۰۰</option><option value="22">۲۲:۰۰</option><option value="23">۲۳:۰۰</option><option value="24">۲۴:۰۰</option></select></div></div><button class="primary" id="saveRange" style="margin-top:12px">ذخیره بازه</button><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div class="actions"><button id="restoreBtn">بازیابی پشتیبان</button><input id="restoreFile" type="file" accept="application/json" hidden><button class="danger" id="resetBtn">پاک‌کردن همه اطلاعات</button></div></div></section>
+<div class="panel"><b style="font-size:13px">راهنمای رنگ‌ها</b><div class="legend" id="legend" style="margin-top:10px"></div></div>
+</main>
+<nav class="bottom"><div class="bottomin"><button class="nav on" data-view="weekView">▦<br>هفته</button><button class="nav" data-view="dayView">▤<br>روز</button><button class="nav" data-view="categoryView">◉<br>دسته‌ها</button><button class="nav" data-view="sleepView">◷<br>تنظیمات</button></div></nav>
+<dialog id="eventDialog"><form id="eventForm"><div class="hero"><b id="modalTitle">افزودن فعالیت</b><button type="button" id="closeEvent">✕</button></div><input id="eventId" type="hidden"><label>نام فعالیت</label><input id="title" required maxlength="70" placeholder="مثلاً کلاس آناتومی"><div class="grid"><div><label>روز هفته</label><select id="eventDay"></select></div><div><label>دسته‌بندی</label><select id="eventCat"></select></div><div><label>شروع</label><input id="from" type="time" required value="08:00"></div><div><label>پایان</label><input id="to" type="time" required value="09:00"></div><div class="full"><label>یادداشت</label><input id="note" maxlength="120" placeholder="مکان یا توضیح کوتاه"></div></div><p class="muted" id="formMsg">این فعالیت هر هفته در روز انتخاب‌شده تکرار می‌شود.</p><div class="actions"><button class="gold">ذخیره</button><button type="button" id="deleteEvent" class="danger">حذف</button><button type="button" id="cancelEvent">انصراف</button></div></form></dialog>
+<dialog id="catDialog"><form id="catForm"><b>دسته‌بندی جدید</b><label>نام دسته</label><input id="catName" required maxlength="30"><label>انتخاب رنگ</label><div class="actions" id="colorChoices"></div><input id="chosenColor" type="hidden" value="#5476a8"><div class="actions"><button class="gold">ذخیره</button><button type="button" id="cancelCat">انصراف</button></div></form></dialog>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),days=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],colors=['#5476a8','#3d987b','#c18a48','#9a78ad','#c46f79','#638d9d','#8c8c65','#6e78b5'];
+const key='dorna_planner_v1';let s;try{s=JSON.parse(localStorage.getItem(key))}catch(e){}
+if(!s||!Array.isArray(s.events))s={events:[],cats:[['uni','دانشگاه',colors[0]],['study','مطالعه',colors[3]],['sport','ورزش',colors[1]],['language','زبان',colors[2]],['personal','شخصی',colors[4]],['work','کار',colors[5]]].map(([id,name,color])=>({id,name,color})),sleep:days.map(()=>({wake:'07:00',bed:'23:00'})),start:4,end:21};
+let selectedDay=0,sleepDay=0,edit=null;
+const fa=x=>String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),mins=t=>{let [h,m]=t.split(':').map(Number);return h*60+m},fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'),esc=x=>String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),save=()=>localStorage.setItem(key,JSON.stringify(s)),cat=id=>s.cats.find(c=>c.id===id)||s.cats[0],events=d=>s.events.filter(e=>e.day===d).sort((a,b)=>mins(a.from)-mins(b.from));
+function gaps(d){let cur=s.start*60,out=[];for(const e of events(d)){let a=mins(e.from),b=mins(e.to);if(a>cur&&cur<s.end*60)out.push([cur,Math.min(a,s.end*60)]);cur=Math.max(cur,b)}if(cur<s.end*60)out.push([cur,s.end*60]);return out}
+function dur(n){let h=Math.floor(n/60),m=n%60,p=[];if(h)p.push(fa(h)+' ساعت');if(m)p.push(fa(m)+' دقیقه');return p.join(' و ')||'۰ دقیقه'}
+function totals(list){return s.cats.map(c=>({c,n:list.filter(e=>cat(e.cat).id===c.id).reduce((t,e)=>t+mins(e.to)-mins(e.from),0)})).filter(x=>x.n>0)}
+function totalsHtml(list){let t=totals(list);return t.length?t.map(x=>`<div class="sum" style="--c:${x.c.color}"><span>${esc(x.c.name)}</span><b>${dur(x.n)}</b></div>`).join('')+`<div class="sum all"><span>جمع کل</span><b>${dur(t.reduce((a,x)=>a+x.n,0))}</b></div>`:'<p class="muted">فعالیتی ثبت نشده است.</p>'}
+function conflict(e){return s.events.some(x=>x.id!==e.id&&x.day===e.day&&mins(x.from)<mins(e.to)&&mins(x.to)>mins(e.from))}
+function switchView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x.dataset.view===id));$('pageTitle').textContent=({weekView:'نمای هفتگی',dayView:'نمای روزانه',categoryView:'دسته‌بندی‌ها',sleepView:'خواب و تنظیمات'})[id]}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+function evHtml(e){let c=cat(e.cat);return `<div class="ev" style="--c:${c.color}" data-edit="${e.id}"><b>${esc(e.title)}</b>${e.from}–${e.to}<br>${esc(c.name)}${conflict(e)?' · ⚠ تداخل':''}</div>`}
+function render(){
+drawWeek();
+$('statEvents').textContent=fa(s.events.length);let g=gaps(days[selectedDay]),free=g.reduce((n,x)=>n+x[1]-x[0],0);$('statFree').textContent=dur(free);let sl=s.sleep[selectedDay],sleep=(mins(sl.wake)-mins(sl.bed)+1440)%1440;$('statSleep').textContent=dur(sleep);
+$('week').innerHTML=days.map((d,i)=>`<div class="day"><button class="dayhead" data-daygo="${i}">${d}</button><div class="sleep">خواب ${s.sleep[i].bed} · بیداری ${s.sleep[i].wake}</div>${events(d).map(evHtml).join('')||'<div class="muted" style="margin-top:8px">بدون فعالیت</div>'}${gaps(d).slice(0,3).map(x=>`<div class="free">آزاد ${fmt(x[0])}–${fmt(x[1])}</div>`).join('')}${events(d).length?totalsHtml(events(d)):''}</div>`).join('');
+$('week').querySelectorAll('[data-daygo]').forEach(b=>b.onclick=()=>{selectedDay=+b.dataset.daygo;render();switchView('dayView')});
+$('dayTabs').innerHTML=days.map((d,i)=>`<button class="${i===selectedDay?'on':''}" data-day="${i}">${d}</button>`).join('');$('dayTabs').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selectedDay=+b.dataset.day;render()});
+$('dayTitle').textContent='برنامه '+days[selectedDay];$('dayEvents').innerHTML=events(days[selectedDay]).map(e=>`<div class="row" style="--c:${cat(e.cat).color}"><i class="bar"></i><div class="grow"><b>${esc(e.title)}</b><small>${e.from} تا ${e.to} · ${esc(cat(e.cat).name)}${e.note?' · '+esc(e.note):''}${conflict(e)?' · تداخل':''}</small></div><button data-edit="${e.id}">ویرایش</button></div>`).join('')||'<p class="muted">برای این روز فعالیتی ثبت نشده است.</p>';
+$('dayTotals').innerHTML=totalsHtml(events(days[selectedDay]));
+$('weekTotals').innerHTML=totalsHtml(s.events);
+$('gaps').innerHTML=gaps(days[selectedDay]).map(x=>`<div class="row"><i class="bar" style="--c:#19805b"></i><div class="grow"><b>زمان آزاد</b><small>${fmt(x[0])} تا ${fmt(x[1])} · ${dur(x[1]-x[0])}</small></div><button data-gap="${fmt(x[0])},${fmt(x[1])}">＋ پرکردن</button></div>`).join('')||'<p class="muted">زمان آزادی در بازه انتخابی پیدا نشد.</p>';
+document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEvent(b.dataset.edit));$('gaps').querySelectorAll('[data-gap]').forEach(b=>{b.onclick=()=>{let [a,z]=b.dataset.gap.split(',');openEvent(null,{day:days[selectedDay],from:a,to:z==='24:00'?'23:59':z})}});
+$('cats').innerHTML=s.cats.map(c=>`<div class="row"><i class="dot" style="background:${c.color}"></i><div class="grow"><b>${esc(c.name)}</b><small>${fa(s.events.filter(e=>e.cat===c.id).length)} فعالیت</small></div><button data-rename="${c.id}">تغییر نام</button></div>`).join('');
+$('cats').querySelectorAll('[data-rename]').forEach(b=>b.onclick=()=>{let c=cat(b.dataset.rename),n=prompt('نام جدید دسته:',c.name);if(n&&n.trim()){c.name=n.trim();save();render()}});
+$('legend').innerHTML=s.cats.map(c=>`<span><i class="dot" style="background:${c.color}"></i>${esc(c.name)}</span>`).join('');
+$('eventDay').innerHTML=days.map(d=>`<option>${d}</option>`).join('');$('eventCat').innerHTML=s.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+$('sleepTabs').innerHTML=days.map((d,i)=>`<button class="${sleepDay===i?'on':''}" data-sday="${i}">${d}</button>`).join('');$('sleepTabs').querySelectorAll('[data-sday]').forEach(b=>b.onclick=()=>{sleepDay=+b.dataset.sday;loadSleep();render()});
+}
+function drawWeek(){
+const W=1400,H=1980,cv=$('weekCanvas'),g=cv.getContext('2d');cv.width=W;cv.height=H;g.direction='rtl';g.textBaseline='middle';
+const font=(z,b)=>g.font=(b?'bold ':'')+z+'px Tahoma,Arial,sans-serif';
+const text=(t,x,y,z,color,b,align,max)=>{font(z,b);g.fillStyle=color;g.textAlign=align||'center';if(max){t=String(t);if(g.measureText(t).width>max){while(t.length>1&&g.measureText(t+'…').width>max)t=t.slice(0,-1);t+='…'}}g.fillText(t,x,y)};
+const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+box(0,0,W,H,'#fffefa');box(0,0,W,110,'#172b46');box(0,110,W,5,'#bd9d61');
+text('دُرنا | برنامه هفتگی',W/2,57,44,'#f8f3e8',true);
+let lo=s.start*60,hi=s.end*60;for(const e of s.events){lo=Math.min(lo,Math.floor(mins(e.from)/60)*60);hi=Math.max(hi,Math.ceil(mins(e.to)/60)*60)}
+const L=20,axis=90,R=W-20,cw=(R-L-axis)/7,top=205,bottom=1560,k=(bottom-top)/(hi-lo),Y=m=>top+(m-lo)*k;
+days.forEach((d,i)=>{const x=R-axis-(i+1)*cw;box(x+3,130,cw-6,60,'#f0eadc');text(d,x+cw/2,161,30,'#172b46',true)});
+for(let m=lo;m<=hi;m+=60){box(L,Y(m),R-axis-L,1,'#e7e2d7');text(fa(fmt(m)),R-axis/2,Y(m),22,'#758091')}
+for(let i=0;i<=7;i++)box(R-axis-i*cw,top,1,bottom-top,'#e7e2d7');
+days.forEach((d,i)=>{const x=R-axis-(i+1)*cw,list=events(d);
+let groups=[],end=-1;for(const e of list){if(mins(e.from)>=end)groups.push([]);groups[groups.length-1].push(e);end=Math.max(end,mins(e.to))}
+for(const gr of groups){const lanes=[],pos=gr.map(e=>{let n=lanes.findIndex(z=>z<=mins(e.from));if(n<0)n=lanes.length;lanes[n]=mins(e.to);return n});
+gr.forEach((e,j)=>{const w=(cw-6)/lanes.length,ex=x+cw-3-(pos[j]+1)*w,y=Y(mins(e.from))+1,h=Math.max((mins(e.to)-mins(e.from))*k-2,6),c=cat(e.cat).color;
+g.save();g.beginPath();g.rect(ex+1,y,w-2,h);g.clip();box(ex,y,w,h,'#fff');box(ex,y,w,h,c+'30');box(ex+w-8,y,7,h,c);
+const mid=ex+(w-8)/2,max=w-18;const z=Math.max(Math.min(24,h-4),10);let ty=y+Math.min(20,h/2);font(z,true);
+let rows=[''];for(const word of e.title.split(' ')){const t=(rows[rows.length-1]+' '+word).trim();if(rows[rows.length-1]&&g.measureText(t).width>max&&rows.length<2&&h>55)rows.push(word);else rows[rows.length-1]=t}
+rows.forEach((r,n)=>text(r,mid,ty+n*28,z,'#1d2b3d',true,'center',max));ty+=(rows.length-1)*28;
+if(ty+32<y+h-8)text(fa(e.from+' – '+e.to),mid,ty+32,19,'#1d2b3d',false,'center',max);
+if(ty+60<y+h-8)text(cat(e.cat).name,mid,ty+60,19,'#758091',false,'center',max);
+g.restore()})}
+const sum=list.reduce((n,e)=>n+mins(e.to)-mins(e.from),0),h=Math.floor(sum/60),m=sum%60;
+text('جمع',x+cw/2,bottom+28,20,'#758091');text(fa(h+':'+String(m).padStart(2,'0')),x+cw/2,bottom+62,28,'#172b46',true);
+text('خواب '+fa(s.sleep[i].bed),x+cw/2,bottom+102,19,'#758091');text('بیداری '+fa(s.sleep[i].wake),x+cw/2,bottom+130,19,'#758091')});
+text('جمع کل هفته به تفکیک دسته',R,1735,30,'#172b46',true,'right');
+totals(s.events).forEach((t,i)=>{const col=i%2,row=Math.floor(i/2),step=Math.min(48,200/Math.ceil(totals(s.events).length/2)),x=R-col*680,y=1785+row*step;box(x-20,y-10,20,20,t.c.color);text(t.c.name+': '+dur(t.n),x-34,y,Math.min(26,step-4),'#1d2b3d',false,'right',620)});
+}
+const bytes=type=>Uint8Array.from(atob($('weekCanvas').toDataURL(type,.95).split(',')[1]),c=>c.charCodeAt(0));
+function makePdf(){const img=bytes('image/jpeg'),cv=$('weekCanvas'),enc=new TextEncoder(),parts=[],offs=[];let len=0;
+const add=p=>{if(typeof p==='string')p=enc.encode(p);parts.push(p);len+=p.length},obj=(n,a,b)=>{offs[n]=len;add(n+' 0 obj\n'+a);if(b){add('\nstream\n');add(b);add('\nendstream')}add('\nendobj\n')};
+const k=Math.min(575/cv.width,822/cv.height),w=cv.width*k,h=cv.height*k,c=`q ${w} 0 0 ${h} ${(595-w)/2} ${(842-h)/2} cm /I Do Q`;
+add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>');
+obj(4,`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>`,img);
+obj(5,`<</Length ${c.length}>>`,c);
+const x=len;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(offs[n]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+return new Blob(parts,{type:'application/pdf'})}
+async function saveFile(blob,name){const f=window.File&&new File([blob],name,{type:blob.type});
+if(f&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+$('savePng').onclick=()=>{drawWeek();saveFile(new Blob([bytes('image/png')],{type:'image/png'}),'dorna-week.png')};
+$('savePdf').onclick=()=>{drawWeek();saveFile(makePdf(),'dorna-week.pdf')};
+$('weekCanvas').onclick=()=>$('weekCanvas').classList.toggle('zoom');
+function openEvent(id,preset){let e=s.events.find(x=>x.id===id);edit=id||null;$('modalTitle').textContent=e?'ویرایش فعالیت':'افزودن فعالیت';$('eventId').value=id||'';$('title').value=e?.title||'';$('eventDay').value=e?.day||preset?.day||days[selectedDay];$('eventCat').value=e?.cat||s.cats[0].id;$('from').value=e?.from||preset?.from||'08:00';$('to').value=e?.to||preset?.to||'09:00';$('note').value=e?.note||'';$('deleteEvent').hidden=!e;$('formMsg').textContent='این فعالیت در برنامه ثابت هر هفته تکرار می‌شود.';$('eventDialog').showModal()}
+$('addBtn').onclick=()=>openEvent(null);$('closeEvent').onclick=$('cancelEvent').onclick=()=>$('eventDialog').close();
+$('eventForm').onsubmit=e=>{e.preventDefault();let x={id:edit||'ev'+Date.now(),title:$('title').value.trim(),day:$('eventDay').value,cat:$('eventCat').value,from:$('from').value,to:$('to').value,note:$('note').value.trim()};if(mins(x.to)<=mins(x.from)){alert('ساعت پایان باید بعد از ساعت شروع باشد.');return}if(conflict(x)&&!confirm('این فعالیت با مورد دیگری تداخل دارد. ذخیره شود؟'))return;if(edit)s.events=s.events.map(y=>y.id===edit?x:y);else s.events.push(x);selectedDay=days.indexOf(x.day);save();$('eventDialog').close();render()};
+$('deleteEvent').onclick=()=>{if(edit&&confirm('این فعالیت حذف شود؟')){s.events=s.events.filter(x=>x.id!==edit);save();$('eventDialog').close();render()}};
+function loadSleep(){$('wake').value=s.sleep[sleepDay].wake;$('bed').value=s.sleep[sleepDay].bed}
+$('saveSleep').onclick=()=>{s.sleep[sleepDay]={wake:$('wake').value,bed:$('bed').value};save();render()};
+$('start').value=s.start;$('end').value=s.end;$('saveRange').onclick=()=>{let a=+$('start').value,b=+$('end').value;if(b<=a){alert('ساعت پایان باید بعد از شروع باشد.');return}s.start=a;s.end=b;save();render()};
+$('addCat').onclick=()=>{$('catName').value='';$('catDialog').showModal()};$('cancelCat').onclick=()=>$('catDialog').close();let chosen=colors[0];$('colorChoices').innerHTML=colors.map(c=>`<button type="button" class="color" style="background:${c}" data-color="${c}"></button>`).join('');$('colorChoices').querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{chosen=b.dataset.color;$('chosenColor').value=chosen});$('catForm').onsubmit=e=>{e.preventDefault();s.cats.push({id:'c'+Date.now(),name:$('catName').value.trim(),color:chosen});save();$('catDialog').close();render()};
+$('backupBtn').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.href=u;a.download='dorna-backup.json';a.click();URL.revokeObjectURL(u)};
+$('restoreBtn').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.events)||!Array.isArray(x.cats)||!Array.isArray(x.sleep))throw 0;if(confirm('اطلاعات فعلی جایگزین شود؟')){s=x;save();render();loadSleep();$('start').value=s.start;$('end').value=s.end}}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
+$('resetBtn').onclick=()=>{if(confirm('تمام اطلاعات این برنامه پاک شود؟')){localStorage.removeItem(key);location.reload()}};
+loadSleep();render();
+navigator.storage?.persist?.();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
